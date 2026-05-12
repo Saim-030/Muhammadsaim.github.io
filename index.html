@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Holidae — Affordable Holiday Packages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="logo">Holidae<span>.</span></a> <!-- Website Name -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"> <!-- Menu button for mobile users -->
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks"> <!-- Main Menu Links -->
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li> <!-- Call to action button in the nav -->
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <!-- Background Image -->
+    <img
+      class="hero-img" 
+      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80"
+      alt="Mountain landscape"
+    />
+    <div class="hero-content">
+      <p class="eyebrow">Your next adventure awaits</p> <!-- Small text above main title -->
+      <h1>Life's Too Short for Bad Holidays.</h1> <!-- Main Catchy Headline -->
+      <p>Hand-picked packages. Honest prices. Memories that last.</p> <!-- Brief Mission Statement -->
+      <div class="btn-group"> <!-- Buttons to guide the user -->
+        <a href="#destinations" class="btn btn-primary">Explore Packages</a>
+        <a href="#deals" class="btn btn-outline">View Deals</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Destinations</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">12,000+</span>
+      <span class="stat-label">Happy travellers</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4.9</span>
+      <span class="stat-label">Average rating</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Price guarantee</span>
+    </div>
+  </div>
+
+  <!-- DESTINATIONS -->
+  <section class="main" id="destinations">
+    <div class="container">
+      <p class="section-label">Where to next?</p>
+      <h2 class="section-title">Featured Packages</h2>
+      <div class="cards"> <!-- Grid container for all cards -->
+        
+        <!-- Card 1: Bali -->
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali, Indonesia"/>
+          <div class="card-body">
+            <span class="badge">Most popular</span>
+            <p class="card-meta">7 nights — All-inclusive</p>
+            <h3 class="card-title">Bali, Indonesia</h3>
+            <p class="card-desc">Temples, rice terraces, surf and sunsets. Bali has it all, wrapped in warm tropical air.</p>
+            <div class="card-footer">
+              <span class="price"><small>from</small>AED849</span>
+              <a href="package-detail.html?package=Bali" class="card-link">View package</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 2: Santorini -->
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80" alt="Santorini, Greece"/>
+          <div class="card-body">
+            <p class="card-meta">5 nights — Breakfast included</p>
+            <h3 class="card-title">Santorini, Greece</h3>
+            <p class="card-desc">White-washed cliffs, blue domes, and the most romantic sunsets in Europe.</p>
+            <div class="card-footer">
+              <span class="price"><small>from</small>AED1,099</span>
+              <a href="package-detail.html?package=Santorini" class="card-link">View package</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 3: Dubai -->
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80" alt="Dubai, UAE"/>
+          <div class="card-body">
+            <p class="card-meta">4 nights — Flights &amp; hotel</p>
+            <h3 class="card-title">Dubai, UAE</h3>
+            <p class="card-desc">Skyscrapers, desert dunes, souks and world-class dining. Dubai rarely disappoints.</p>
+            <div class="card-footer">
+              <span class="price"><small>from</small>AED749</span>
+              <a href="package-detail.html?package=Dubai" class="card-link">View package</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 4: Maldives -->
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80" alt="The Maldives"/>
+          <div class="card-body">
+            <p class="card-meta">6 nights — Full-board</p>
+            <h3 class="card-title">The Maldives</h3>
+            <p class="card-desc">Overwater bungalows, crystal-clear lagoons, and coral reefs in the middle of nowhere.</p>
+            <div class="card-footer">
+              <span class="price"><small>from</small>AED1,499</span>
+              <a href="package-detail.html?package=Maldives" class="card-link">View package</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-section" id="why">
+    <div class="container">
+      <p class="section-label">Why Holidae</p>
+      <h2 class="section-title">We handle everything.</h2>
+      <div class="why-grid">
+        <div class="why-card"> <!-- Feature 1 -->
+          <div class="why-icon"></div>
+          <h3>Flights included</h3>
+          <p>All packages include return flights from major UK airports. No hidden extras, ever.</p>
+        </div>
+        <div class="why-card"> <!-- Feature 2 -->
+          <div class="why-icon"></div>
+          <h3>Hand-picked hotels</h3>
+          <p>Every hotel is personally vetted by our team for quality, value, and location.</p>
+        </div>
+        <div class="why-card"> <!-- Feature 3 -->
+          <div class="why-icon"></div>
+          <h3>Price match promise</h3>
+          <p>Found it cheaper elsewhere? We'll match the price — no questions asked.</p>
+        </div>
+        <div class="why-card"> <!-- Feature 4 -->
+          <div class="why-icon"></div>
+          <h3>Around-the-clock support</h3>
+          <p>Our team is on hand before, during, and after your holiday whenever you need us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALS BANNER -->
+  <section class="deals-section" id="deals">
+    <div class="deals-inner">
+      <div class="deals-text">
+        <p class="eyebrow light">Limited time</p>
+        <h2>Summer Sale — Up to 30% Off</h2>
+        <p>Book any package before 31 July and save on the best deals we've offered this year. Whether it's a short city break or a week on the beach, now's the time.</p>
+        <a href="#" class="btn-white">Browse sale packages</a>
+      </div>
+      <div class="deals-img"> <!-- Image for deals section -->
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700&q=80" alt="Beach at sunset"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="main">
+    <div class="container">
+      <p class="section-label">Real reviews</p>
+      <h2 class="section-title">Don't take our word for it.</h2>
+      <div class="reviews-grid">
+        
+        <!-- Review 1 -->
+        <div class="review">
+          <p>"Booked Bali through Holidae and the whole thing was seamless. Transfers, hotel, itinerary — all sorted before we even left. Genuinely stress-free."</p>
+          <div class="reviewer">
+            <div class="avatar">S</div>
+            <div>
+              <div class="reviewer-name">Ayesha</div>
+              <div class="reviewer-trip">Bali, 2025</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 2 -->
+        <div class="review">
+          <p>"Found the Santorini deal during my lunch break and booked within ten minutes. Couldn't believe how easy the whole process was."</p>
+          <div class="reviewer">
+            <div class="avatar">M</div>
+            <div>
+              <div class="reviewer-name">Ali</div>
+              <div class="reviewer-trip">Santorini, 2025</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Review 3 -->
+        <div class="review">
+          <p>"Our flight was delayed and Holidae's support team sorted everything on the spot. Didn't have to lift a finger. That's the kind of service you remember."</p>
+          <div class="reviewer">
+            <div class="avatar">A</div>
+            <div>
+              <div class="reviewer-name">Muhammad</div>
+              <div class="reviewer-trip">Dubai, 2025</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-box">
+      <h3>Get exclusive deals first</h3>
+      <p>Join 50,000 travellers who never miss a sale.</p>
+      <div class="newsletter-form"> <!-- Form for email collection -->
+        <input type="email" placeholder="Your email address" id="emailInput"/>
+        <button class="btn-dark" id="subscribeBtn">Subscribe</button>
+      </div>
+      <p id="successMsg"></p> <!-- Place holder for "Thank You" message -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"> <!-- Footer Brand and Tagline -->
+        <a href="#" class="logo">Holidae<span>.</span></a>
+        <p>Making affordable holidays unforgettable since 2018.</p>
+      </div>
+      <div>
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="package-detail.html?package=Bali">Bali</a></li>
+          <li><a href="package-detail.html?package=Santorini">Santorini</a></li>
+          <li><a href="package-detail.html?package=Dubai">Dubai</a></li>
+          <li><a href="package-detail.html?package=Maldives">Maldives</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Booking help</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>2026 Holidae. All rights reserved.</p> <!-- Copyright notice -->
+    </div> 
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

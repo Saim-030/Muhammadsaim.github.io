@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Package Detail - Holidae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+   <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="logo">Holidae<span>.</span></a> <!-- Website Name -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"> <!-- Menu button for mobile users -->
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks"> <!-- Main Menu Links -->
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li> <!-- Call to action button in the nav -->
+    </ul>
+  </nav>
+  
+  <style>
+    /* ── Feature cards with images ── */
+    .package-card-grid {
+      display: grid;
+      /* Makes the grid responsive based on card width */
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .feature-card__image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      /* Image fills the entire card area */ 
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    /* Zoom effect when the card is hovered */
+    .feature-card:hover .feature-card__image {
+      transform: scale(1.06);
+    }
+
+    /* Gradient overlay so text is always legible */
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 20, 0.82) 0%,
+        rgba(10, 10, 20, 0.30) 55%,
+        rgba(10, 10, 20, 0.08) 100%
+      );
+      border-radius: inherit;
+    }
+
+    .feature-card__body {
+      position: relative;
+      /* Ensures text site on top of gradient */
+      z-index: 1;
+      padding: 1.25rem 1.25rem 1.4rem;
+    }
+
+    .feature-card__body h3 {
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #fff;
+      margin: 0 0 0.35rem;
+      line-height: 1.3;
+    }
+
+    .feature-card__body p {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ── Package overview cards with images ── */
+    .package-overview .package-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .overview-card__image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .package-overview .package-card:hover .overview-card__image {
+      transform: scale(1.04);
+    }
+
+    .overview-card__body {
+      padding: 1.4rem 1.5rem 1.6rem;
+    }
+
+    .overview-card__body h2 {
+      margin-top: 0;
+    }
+
+    /* ── Highlight panel image strip ── */
+    .highlight-panel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .highlight-panel__image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Container for internal page styling -->  
+  <main class="inner-page package-page">
+    <!-- Top section showing main title and price -->
+    <section class="package-hero package-hero--detail">
+      <div class="package-hero-copy">
+        <a href="index.html" class="page-back">← Back to Home</a> <!-- Back button to return home -->
+        <p class="eyebrow">Package details</p>
+        <h1 id="packageTitle">This is the Package Detail Page</h1>
+        <p id="packageSubtitle">Discover the essential information for your chosen holiday package in a clean, modern layout.</p>
+        <div class="package-badges"> <!-- Descriptive tags for package -->
+          <span class="badge badge-pill">Flexible dates</span>
+          <span class="badge badge-pill">Small groups</span>
+          <span class="badge badge-pill">Best value</span>
+        </div>
+      </div>
+
+      <!-- Sidebar card with price and booking button -->
+      <aside class="package-hero-card">
+        <div class="package-price-stack">
+          <span class="price-label">Starting from</span>
+          <div class="package-price" id="packagePrice">AED 0</div>
+          <span class="package-discount" id="packageDiscount"></span> <!-- Area to show discounts -->
+        </div>
+        <!-- List of quick trips stats-->
+        <div class="package-summary-card">
+          <div class="summary-row"><span>Duration</span><strong id="packageDuration">-- nights</strong></div>
+          <div class="summary-row"><span>Board type</span><strong id="packageBoard">--</strong></div>
+          <div class="summary-row"><span>Group size</span><strong id="packageGroup">--</strong></div>
+        </div>
+        <a href="booking.html" class="btn btn-primary" id="bookNowButton">Book this package</a>
+      </aside>
+    </section>
+
+    <!-- Main detailed info section -->
+    <section class="package-content">
+      <div class="package-overview">
+        <!-- General description block -->
+        <div class="package-card">
+          <img
+            class="overview-card__image"
+            src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&auto=format&fit=crop"
+            alt="Scenic tropical destination overview"
+            loading="lazy"
+          />
+          <div class="overview-card__body">
+            <h2>Package overview</h2>
+            <p id="packageDescription">This package brings together the best of the destination with exceptional value, luxurious stays, and an itinerary designed for modern travellers.</p>
+          </div>
+        </div>
+        <!-- List of included Services -->
+        <div class="package-card">
+          <img
+            class="overview-card__image"
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop"
+            alt="Beautiful beach and tropical scenery"
+            loading="lazy"
+          />
+          <div class="overview-card__body">
+            <h2>What's included</h2>
+            <ul id="packageFeatures">
+              <li>Return flights and premium accommodation</li>
+              <li>Daily breakfast and curated local experiences</li>
+              <li>Guided local tours and airport transfers</li>
+              <li>Dedicated customer support during your stay</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature cards — each has a full-bleed background image with a gradient overlay -->
+      <div class="package-card-grid">
+
+        <div class="feature-card">
+          <img
+            class="feature-card__image"
+            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&auto=format&fit=crop"
+            alt="Premium hotel pool and resort"
+            loading="lazy"
+          />
+          <div class="feature-card__body">
+            <h3>Premium accommodation</h3>
+            <p>Upscale hotels with stylish rooms and thoughtful amenities at every stay.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <img
+            class="feature-card__image"
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&auto=format&fit=crop"
+            alt="Airport terminal and runway at golden hour"
+            loading="lazy"
+          />
+          <div class="feature-card__body">
+            <h3>Seamless transfers</h3>
+            <p>Comfortable airport and local transfers included throughout your trip.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <img
+            class="feature-card__image"
+            src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&auto=format&fit=crop"
+            alt="Cultural experience and local market"
+            loading="lazy"
+          />
+          <div class="feature-card__body">
+            <h3>Inclusive experiences</h3>
+            <p>Cultural excursions and curated activities designed for a memorable journey.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <img
+            class="feature-card__image"
+            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&auto=format&fit=crop"
+            alt="Friendly travel support team"
+            loading="lazy"
+          />
+          <div class="feature-card__body">
+            <h3>Flexible support</h3>
+            <p>Dedicated travel support ensures a smooth booking process and stay.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Final grid for highlights and trip data -->
+      <div class="package-detail-grid">
+        <div class="package-panel highlight-panel">
+          <!-- Destination hero image inside the highlights panel -->
+          <img
+            class="highlight-panel__image"
+            src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900&auto=format&fit=crop"
+            alt="Bali beach at sunset"
+            loading="lazy"
+          />
+          <h3>Top highlights</h3>
+          <ul id="packageHighlights">
+            <li>Sunset beach dinners</li>
+            <li>Iconic monuments and cultural tours</li>
+            <li>Luxury accommodation and airport transfers</li>
+          </ul>
+        </div>
+        <div class="package-panel">
+          <h3>Trip details</h3> <!-- Trip specific details -->
+          <div class="detail-row"><span>Destination</span><span id="detailDestination">Bali, Indonesia</span></div>
+          <div class="detail-row"><span>Price</span><span id="detailPrice">AED 849</span></div>
+          <div class="detail-row"><span>Duration</span><span id="detailDuration">7 nights</span></div>
+          <div class="detail-row"><span>Board type</span><span id="detailBoard">All-inclusive</span></div>
+          <div class="detail-row"><span>Group size</span><span id="detailGroup">Small groups</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"> <!-- Footer Brand and Tagline -->
+        <a href="#" class="logo">Holidae<span>.</span></a>
+        <p>Making affordable holidays unforgettable since 2018.</p>
+      </div>
+      <div>
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="package-detail.html?package=Bali">Bali</a></li>
+          <li><a href="package-detail.html?package=Santorini">Santorini</a></li>
+          <li><a href="package-detail.html?package=Dubai">Dubai</a></li>
+          <li><a href="package-detail.html?package=Maldives">Maldives</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Booking help</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>2026 Holidae. All rights reserved.</p> <!-- Copyright notice -->
+    </div> 
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

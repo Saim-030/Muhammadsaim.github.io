@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking - Holidae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Feature cards with images ── */
+    .feature-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;  /* Ensures image corners are also rounded */
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Images inside feature cards */ 
+    .feature-item__image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;  /* Makes image fill the space nicely */
+      display: block;
+      transition: transform 0.5s ease;   /* Smooth zoom effect on hover */
+    }
+
+    /* When user hovers over any feature card, the image zooms in slightly */
+    .feature-item:hover .feature-item__image {
+      transform: scale(1.05);
+    }
+
+    /* Text area inside each feature card */
+    .feature-item__body {
+      padding: 1.1rem 1.2rem 1.3rem;
+    }
+
+    .feature-item__body strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .feature-item__body p {
+      margin: 0;
+    }
+
+    /* ── Custom Popup Modal Styles (keeps same format) ── */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);  /* Semi-transparent black */
+      backdrop-filter: blur(4px);              /* Blurs background behind popup */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;  /* Ensures popup appears above everything */
+      opacity: 0;     /* Hidden by default */
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    /* When 'active' class is added, the popup becomes visible */
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* The white popup box itself */
+    .popup-modal {
+      background: #ffffff;
+      max-width: 440px;
+      width: 88%;
+      border-radius: 32px;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      padding: 2rem 1.8rem 2.2rem;
+      transform: scale(0.95);  /* Starts slightly smaller for pop effect */
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* When popup opens, the box scales up to normal size */
+    .modal-overlay.active .popup-modal {
+      transform: scale(1);
+    }
+
+    /* Green circle background */
+    .popup-icon {
+      background-color: #2f7b4c;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+    }
+
+    /* Checkmark SVG icon */
+    .popup-icon svg {
+      width: 36px;
+      height: 36px;
+      stroke: white;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .popup-modal h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1e2a32;
+      margin-bottom: 0.6rem;
+    }
+
+    .popup-modal p {
+      color: #4a5b6e;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 1.8rem;
+    }
+
+     /* Button inside popup */
+    .popup-btn {
+      background: #1f3b4c;
+      border: none;
+      padding: 0.9rem 1.6rem;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 60px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+    }
+
+    .popup-btn:hover {
+      background: #0e2a38;
+    }
+
+    /* Responsive: smaller padding on mobile phones */
+    @media (max-width: 520px) {
+      .popup-modal {
+        padding: 1.6rem 1.4rem;
+      }
+      .popup-modal h3 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="logo">Holidae<span>.</span></a>  <!-- Website Name -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">  <!-- Hamburger menu button -->
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">  <!-- Navigation Links Menu -->
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li>  <!-- Button style for booking -->
+    </ul>
+  </nav>
+
+  <!-- Main content area for booking page -->
+  <main class="inner-page booking-page">
+    <div class="page-hero">
+      <div class="booking-intro">  <!-- Introduction text and 3 feature cards -->
+        <a href="index.html" class="page-back">← Back to Home</a>  <!-- Link to homepage -->
+        <p class="eyebrow">Premium booking</p>
+        <h1>Reserve your perfect holiday in minutes</h1>
+        <p>Choose the destination, set your dates, and secure an affordable package with our smooth booking flow.</p>
+        <div class="feature-grid">
+          
+          <!-- Feature Card 1: Pricing -->
+          <div class="feature-item"> 
+            <img
+              class="feature-item__image"
+              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&auto=format&fit=crop"
+              alt="Clear transparent pricing"
+              loading="lazy"
+            />
+            <div class="feature-item__body">
+              <strong>Transparent pricing</strong>
+              <p>Book with confidence using clear, all-inclusive pricing.</p>
+            </div>
+          </div>
+
+          <!-- Feature Card 2: Flexibility -->
+          <div class="feature-item">
+            <img
+              class="feature-item__image"
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&auto=format&fit=crop"
+              alt="Flexible travel dates"
+              loading="lazy"
+            />
+            <div class="feature-item__body">
+              <strong>Flexible dates</strong>
+              <p>Pick the travel window that suits your schedule.</p>
+            </div>
+          </div>
+
+           <!-- Feature Card 3: Customer Support -->
+          <div class="feature-item">
+            <img
+              class="feature-item__image"
+              src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&auto=format&fit=crop"
+              alt="Personal travel support team"
+              loading="lazy"
+            />
+            <div class="feature-item__body">
+              <strong>Personal support</strong>
+              <p>Our team is ready to assist before and during your stay.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Booking Form Card -->
+      <aside class="booking-card">
+        <div class="booking-card-header">
+          <h2>Start your reservation</h2>
+          <p>Complete your details and we will confirm availability right away.</p>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="input-group">
+            <label for="fullName">Full name</label>  <!-- Enter Full Name -->
+            <input id="fullName" type="text" name="fullName" placeholder="Jane Doe" required />
+          </div>
+          <div class="input-group">
+            <label for="email">Email address</label>  <!-- Enter Email Address -->
+            <input id="email" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="destination">Destination</label>  <!-- Select Destination -->
+              <select id="destination" name="destination">
+                <option value="Bali">Bali, Indonesia</option>
+                <option value="Santorini">Santorini, Greece</option>
+                <option value="Dubai">Dubai, UAE</option>
+                <option value="Maldives">The Maldives</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="travelers">Travellers</label>  <!-- Select Number of Travellers -->
+              <select id="travelers" name="travelers">
+                <option>1 person</option>
+                <option>2 people</option>
+                <option>3 people</option>
+                <option>4+ people</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="startDate">Start date</label>  <!-- Select Start Date -->
+              <input id="startDate" type="date" name="startDate" required />
+            </div>
+            <div class="input-group">
+              <label for="endDate">End date</label>  <!-- Select End Date -->
+              <input id="endDate" type="date" name="endDate" required />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="budget">Budget target</label>  <!-- Enter Budget Target -->
+            <input id="budget" type="text" name="budget" placeholder="AED 750 - AED 1,500" />
+          </div>
+          <div class="input-group">
+            <label for="notes">Special requests</label>  <!-- Enter Special Requests -->
+            <textarea id="notes" name="notes" rows="4" placeholder="e.g. airport transfer, sea view room"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Confirm booking request</button> <!-- Submit Booking Form -->
+          <p class="form-note" id="bookingMessage"></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <!-- POPUP MODAL (custom confirmation message that appears after booking submit) -->
+  <div id="confirmationModal" class="modal-overlay">
+    <div class="popup-modal">
+      <div class="popup-icon">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3>Booking request sent!</h3>
+      <p>Your tailor-made holiday is one step closer.<br>We'll email your confirmation within 2 hours.</p> <!-- Confirmation message text -->
+      <button class="popup-btn" id="closeModalBtn">Wonderful, thanks</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Holidae<span>.</span></a>
+        <p>Making affordable holidays unforgettable since 2018.</p>
+      </div>
+      <div>
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="package-detail.html?package=Bali">Bali</a></li>
+          <li><a href="package-detail.html?package=Santorini">Santorini</a></li>
+          <li><a href="package-detail.html?package=Dubai">Dubai</a></li>
+          <li><a href="package-detail.html?package=Maldives">Maldives</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Booking help</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>2026 Holidae. All rights reserved.</p>
+    </div> 
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
